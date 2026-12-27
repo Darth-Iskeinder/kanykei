@@ -1,0 +1,75 @@
+:root{color-scheme:light dark;--red:#d9124f;--sky:#a9d8f5;--sun:#ffd02e;--plum:#2a0d2e;--bg:light-dark(#fff,#1d0820);--ink:light-dark(#2a0d2e,#fff);--gut:max(16px,4vw)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+h1,h2,h3,.logo,dt{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h1,h2{font-size:clamp(34px,4.4vw,52px)}
+
+header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--gut);min-height:60px;background:var(--bg)}
+header a{text-decoration:none;line-height:44px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{font-size:22px;white-space:nowrap}
+nav{display:flex;gap:clamp(14px,2.5vw,32px)}
+
+/* имя из семи букв-плакатов */
+.name{display:flex;flex-wrap:nowrap;height:max(340px,calc(100svh - 250px))}
+.name a{flex:var(--w) 1 0;display:flex;flex-direction:column;gap:14px;padding:clamp(10px,1.4vw,22px);background:var(--b);color:var(--f);text-decoration:none;font-weight:600;line-height:1.2;transition:flex-grow .45s cubic-bezier(.2,.8,.2,1)}
+.name a:hover,.name a:focus-visible{flex-grow:2.6}
+.name a:focus-visible{outline-color:var(--f);outline-offset:-6px}
+.name svg{flex:1;width:100%;min-height:0;fill:currentColor}
+.name span{white-space:nowrap}
+
+.intro{display:grid;grid-template-columns:3fr 2fr;gap:16px 40px;align-items:end;padding:32px var(--gut) 40px}
+.intro p{font-size:18px;max-width:42ch}
+
+#works{padding:48px var(--gut) 88px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 24px;margin-top:28px}
+article{grid-column:span var(--c)}
+.art{height:clamp(300px,40vw,580px);background:var(--b)}
+.art svg{display:block;width:100%;height:100%}
+.art text{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800}
+h3{font-size:32px;margin:18px 0 4px}
+article p{max-width:58ch}
+article .kind{font-weight:600}
+
+#about{display:grid;grid-template-columns:5fr 7fr;background:var(--sky);color:var(--plum)}
+.photo{position:relative;background:var(--sun);color:var(--red);min-height:420px;padding:clamp(24px,5vw,72px)}
+.photo svg{position:absolute;inset:clamp(24px,5vw,72px) clamp(24px,5vw,72px) 76px;width:calc(100% - 2*clamp(24px,5vw,72px));height:calc(100% - 76px - clamp(24px,5vw,72px));fill:currentColor}
+.photo span{position:absolute;left:clamp(24px,5vw,72px);bottom:28px;color:var(--plum);font-weight:600}
+.bio{padding:clamp(40px,6vw,88px) var(--gut)}
+.bio p{margin-top:18px;font-size:19px;max-width:56ch}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;margin-top:40px}
+dt{font-size:24px;margin-bottom:4px}
+
+#contact{background:var(--red);color:#fff;padding:clamp(48px,7vw,104px) var(--gut)}
+#contact p{margin-top:12px;font-size:19px}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:28px 72px;margin-top:40px}
+li span{display:block}
+li a,li b{font:800 clamp(26px,3vw,36px)/1.4 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-underline-offset:6px}
+#contact :focus-visible{outline-color:var(--sun)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:24px var(--gut);background:var(--plum);color:#fff;font-size:15px}
+
+@media(max-width:900px){
+  article{grid-column:1/-1}
+  .art{height:clamp(270px,68vw,560px)}
+  article.wide .art{height:clamp(200px,46vw,420px)}
+  .name span{font-size:13px}
+}
+@media(max-width:700px){
+  .logo{display:none}
+  header{justify-content:center}nav{gap:28px}
+  /* КАНЫ / КЕЙ */
+  .name{flex-wrap:wrap;height:max(400px,calc(100svh - 260px))}
+  .name a{height:50%;flex:1 1 25%}
+  .name a:nth-child(n+5){flex-basis:33.3%}
+  .name a:hover,.name a:focus-visible{flex-grow:1}
+  .intro,#about{grid-template-columns:1fr}
+  .intro{padding-top:24px}
+  .photo{min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.name a{transition:none}}
